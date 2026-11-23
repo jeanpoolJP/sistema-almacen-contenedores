@@ -258,41 +258,6 @@ export function LiquidacionDetalleView({
                 </TableRow>
               ))}
             </TableBody>
-            <TableBody>
-              {liquidacion.detalles.map((d) => (
-                <TableRow key={d.id}>
-                  <TableCell className="font-mono">{d.numeroGuia}</TableCell>
-                  <TableCell>{d.marcaContenedor}</TableCell>
-                  <TableCell>{d.numeroContenedor}</TableCell>
-                  <TableCell>{d.medidaContenedor}</TableCell>
-                  <TableCell>{d.tipoContenedor}</TableCell>
-                  <TableCell>
-                    <FechaHora fecha={d.fechaIngreso} hora={d.horaIngreso} />
-                  </TableCell>
-                  <TableCell>
-                    <FechaHora fecha={d.fechaSalida} hora={d.horaSalida} />
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {d.diasAlmacenamiento ?? "-"}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {(d.precioPrimerDia > 0
-                      ? d.precioPrimerDia
-                      : (d.precioIngresoSalida ?? 0)
-                    ).toFixed(2)}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {d.diasAdicionales}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {d.subtotalDiasAdicionales.toFixed(2)}
-                  </TableCell>
-                  <TableCell className="text-right font-semibold">
-                    S/ {d.montoTotalGuia.toFixed(2)}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
           </Table>
         </CardContent>
       </Card>
