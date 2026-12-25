@@ -12,7 +12,7 @@ export const metadata = {
 export default async function GuiasAdminPage() {
   const resultado = await obtenerGuiasAction({
     pagina: 1,
-    limite: 20,
+    limite: 50,
   })
 
   return <GuiasView data={resultado.data} />
